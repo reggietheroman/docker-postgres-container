@@ -1,0 +1,5 @@
+# Ignore Postgres persisted data
+postgres/data/*
+
+# Optional: macOS junk files
+.DS_Store
