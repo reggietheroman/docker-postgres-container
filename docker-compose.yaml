@@ -2,29 +2,26 @@ version: "3.9"
 
 services:
   db:
-    image: postgres
+    image: postgres:${POSTGRES_VERSION}
     container_name: postgres-db
     restart: always
-
-    # set shared memory limit when using docker compose
     shm_size: 128mb
 
     environment:
-      POSTGRES_USER: postgres          # default user
-      POSTGRES_PASSWORD: example       # password for the user
-      POSTGRES_DB: mydatabase          # optional: creates a default database
+      POSTGRES_USER: ${POSTGRES_USER}                              # default user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}                      # password for the user
+      POSTGRES_DB: ${POSTGRES_DB}                                  # optional: creates a default database
 
-    volumes:
-      # <host path or volume name> : <container path>
-      - ./postgres/data:/var/lib/postgresql/data
-      - ./postgres/initdb:/docker-entrypoint-initdb.d
+    volumes: 
+      - ${DATA_PATH_HOST}:/var/lib/postgresql/data                 # <host path or volume name> : <container path>
+      - ${POSTGRES_ENTRYPOINT_INITDB}:/docker-entrypoint-initdb.d
 
     ports:
-        - "5432:5432"
+      - "${POSTGRES_PORT}:5432"
 
   adminer:
     image: adminer
     container_name: adminer-ui
     restart: always
     ports:
-      - "8080:8080"   # <host port> : <container port>
+      - "${ADMINER_PORT}:8080"                                      # <host port> : <container port>

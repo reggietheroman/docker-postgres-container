@@ -27,9 +27,9 @@ docker compose down
 ## Default Credentials
 
 - **Postgres superuser**:  
-  - Username: `postgres`  
-  - Password: `example`  
-  - Database: `mydatabase`
+  - Username: `app_user`  
+  - Password: `secret`  
+  - Database: `app_db` or leave blank
 
 - **App user** (created by init script):  
   - Username: `myuser`  
